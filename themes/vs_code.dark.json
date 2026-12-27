@@ -73,6 +73,9 @@
   "colors": {
     "foreground": "#DDC7A1E0",
     "descriptionForeground": "#DDC7A1E0",
+    "disabledForeground": "#DDC7A180",
+    "errorForeground": "#EA6962",
+    "strongForeground": "#DDC7A1",
     "focusBorder": "#D8A657",
     // ! Activity Bar
     //   -- note: contains symbols for file explorer, search, etc.
@@ -88,6 +91,10 @@
     "activityBarTop.inactiveForeground": "#DDC7A160",
     "activityBarBadge.background": "#D8A657",
     "activityBarBadge.foreground": "#141617",
+    "activityErrorBadge.background": "#EA6962",
+    "activityErrorBadge.foreground": "#141617",
+    "activityWarningBadge.background": "#D8A657",
+    "activityWarningBadge.foreground": "#141617",
     // ! Badges
     "badge.background": "#D8A657",
     "badge.foreground": "#141617",
@@ -116,6 +123,21 @@
     // ! Debugging
     // * -- editor
     "editor.stackFrameHighlightBackground": "#D8A65710",
+    "editor.focusedStackFrameHighlightBackground": "#A9B66520",
+    "editor.inlineValuesBackground": "#D8A65720",
+    "editor.inlineValuesForeground": "#DDC7A1A0",
+    // * -- tool bar
+    "debugToolBar.background": "#141617",
+    "debugToolBar.border": "#D8A65780",
+    // * -- exception widget
+    "debugExceptionWidget.background": "#141617",
+    "debugExceptionWidget.border": "#EA6962",
+    // * -- views
+    "debugView.exceptionLabelBackground": "#EA6962",
+    "debugView.exceptionLabelForeground": "#141617",
+    "debugView.stateLabelBackground": "#DDC7A120",
+    "debugView.stateLabelForeground": "#DDC7A1",
+    "debugView.valueChangedHighlight": "#7DAEA3",
     // * -- bar icons
     "debugIcon.startForeground": "#A9B665",
     "debugIcon.continueForeground": "#7DAEA3",
@@ -131,6 +153,8 @@
     "debugIcon.breakpointUnverifiedForeground": "#EA6962",
     "debugIcon.breakpointDisabledForeground": "#DDC7A1",
     "debugIcon.breakpointForeground": "#D8A657",
+    "debugIcon.breakpointCurrentStackframeForeground": "#D8A657",
+    "debugIcon.breakpointStackframeForeground": "#A9B665",
     // * -- console
     "debugConsole.infoForeground": "#7DAEA3",
     "debugConsole.warningForeground": "#D8A657",
@@ -158,6 +182,8 @@
     "editorIndentGuide.activeBackground1": "#DDC7A160",
     "editorGhostText.foreground": "#DDC7A180",
     "editorLightBulb.foreground": "#D8A657", // light bulb color
+    "editorLightBulbAutoFix.foreground": "#7DAEA3",
+    "editorCodeLens.foreground": "#DDC7A180",
     "editorLink.activeForeground": "#D8A657", // CTRL+mouse -> go to definition / declaration
     // * -- sticky scroll
     "editorStickyScroll.shadow": "#141412",
@@ -310,6 +336,23 @@
     "diffEditor.insertedLineBackground": "#A9B66520",
     "diffEditor.removedTextBackground": "#EA696220",
     "diffEditor.removedLineBackground": "#EA696220",
+    // * -- merge conflicts
+    //   -- note: content backgrounds & overview ruler colors are derived from the header colors
+    "merge.currentHeaderBackground": "#A9B66560",
+    "merge.incomingHeaderBackground": "#7DAEA360",
+    "merge.commonHeaderBackground": "#DDC7A140",
+    // * -- merge editor
+    "mergeEditor.change.background": "#A9B66520",
+    "mergeEditor.change.word.background": "#A9B66520",
+    "mergeEditor.changeBase.background": "#EA696220",
+    "mergeEditor.changeBase.word.background": "#EA696220",
+    "mergeEditor.conflictingLines.background": "#D8A65720",
+    "mergeEditor.conflict.unhandledFocused.border": "#D8A657",
+    "mergeEditor.conflict.unhandledUnfocused.border": "#D8A65780",
+    "mergeEditor.conflict.unhandled.minimapOverViewRuler": "#D8A657",
+    "mergeEditor.conflict.handledFocused.border": "#DDC7A1C0",
+    "mergeEditor.conflict.handledUnfocused.border": "#DDC7A140",
+    "mergeEditor.conflict.handled.minimapOverViewRuler": "#DDC7A1A0",
     // * -- resource decorations
     "gitDecoration.ignoredResourceForeground": "#DDC7A160", // ~~~
     "gitDecoration.untrackedResourceForeground": "#A9B665",
@@ -323,6 +366,7 @@
     "gitDecoration.submoduleResourceForeground": "#DDC7A1",
     // ! Icons
     "icon.foreground": "#DDC7A1E0",
+    "toolbar.hoverBackground": "#DDC7A120",
     // ! Input
     "input.background": "#00000000",
     "input.foreground": "#DDC7A1",
@@ -332,15 +376,15 @@
     "inputOption.activeBorder": "#00000000",
     "inputOption.activeForeground": "#141617",
     "inputOption.hoverBackground": "#D8A65740",
-    "inputValidation.infoBackground": "#00000000",
+    "inputValidation.infoBackground": "#141617",
     "inputValidation.infoForeground": "#7DAEA3",
-    "inputValidation.infoBorder": "#00000000",
-    "inputValidation.warningBackground": "#00000000",
+    "inputValidation.infoBorder": "#7DAEA3",
+    "inputValidation.warningBackground": "#141617",
     "inputValidation.warningForeground": "#D8A657",
-    "inputValidation.warningBorder": "#00000000",
-    "inputValidation.errorBackground": "#00000000",
+    "inputValidation.warningBorder": "#D8A657",
+    "inputValidation.errorBackground": "#141617",
     "inputValidation.errorForeground": "#EA6962",
-    "inputValidation.errorBorder": "#00000000",
+    "inputValidation.errorBorder": "#EA6962",
     // ! Links
     "textLink.foreground": "#7DAEA3",
     "textLink.activeForeground": "#7DAEA3",
@@ -359,7 +403,7 @@
     // focus on the list::selection (not the active editor item)
     "list.focusBackground": "#1D2021",
     "list.focusForeground": "#DDC7A1",
-    "list.focusOutline": "#00000000",
+    "list.focusOutline": "#D8A65780",
     // focus on the list::active item in the editor
     "list.activeSelectionBackground": "#1D2021",
     "list.activeSelectionForeground": "#DDC7A1",
@@ -393,7 +437,7 @@
     "progressBar.background": "#D8A657",
     // ! Sash
     //   -- note: divider bar to resize adjacent UI elements
-    "sash.hoverBorder": "#DDC7A108",
+    "sash.hoverBorder": "#D8A65780",
     // ! Selections (Outside of the Editor)
     "selection.background": "#DDC7A140",
     // ! Settings
@@ -403,6 +447,8 @@
     "settings.numberInputBackground": "#141617",
     "settings.numberInputBorder": "#4D4A45",
     "settings.modifiedItemIndicator": "#7DAEA3",
+    "settings.headerForeground": "#DDC7A1",
+    "settings.textInputBackground": "#141617",
     "settings.textInputForeground": "#A9B665",
     "settings.textInputBorder": "#4D4A45",
     "settings.rowHoverBackground": "#DDC7A108",
@@ -445,6 +491,12 @@
     "statusBarItem.warningForeground": "#141617",
     "statusBarItem.warningHoverBackground": "#D8A657",
     "statusBarItem.warningHoverForeground": "#141617",
+    "statusBarItem.offlineBackground": "#EA6962",
+    "statusBarItem.offlineForeground": "#141617",
+    "statusBarItem.prominentBackground": "#DDC7A120",
+    "statusBarItem.prominentForeground": "#DDC7A1",
+    "statusBarItem.prominentHoverBackground": "#DDC7A140",
+    "statusBarItem.prominentHoverForeground": "#DDC7A1",
     "statusBar.debuggingBackground": "#141617",
     "statusBar.noFolderBackground": "#141617",
     // ! Symbols
@@ -458,10 +510,12 @@
     "symbolIcon.typeParameterForeground": "#E78A4E",
     "symbolIcon.variableForeground": "#DDC7A1",
     "symbolIcon.propertyForeground": "#DDC7A1",
+    "symbolIcon.fieldForeground": "#DDC7A1",
     "symbolIcon.enumeratorMemberForeground": "#DDC7A1",
     "symbolIcon.eventForeground": "#89B482",
     "symbolIcon.functionForeground": "#A9B665",
     "symbolIcon.methodForeground": "#A9B665",
+    "symbolIcon.constructorForeground": "#A9B665",
     "symbolIcon.stringForeground": "#D8A657",
     "symbolIcon.keywordForeground": "#EA6962",
     "symbolIcon.numberForeground": "#DDC7A1",
@@ -530,7 +584,7 @@
     "chat.slashCommandBackground": "#D8A65710",
     "chat.requestBorder": "#2E2D29",
     // ! Modern UI
-    //   -- note: only applies when `workbench.experimental.modernUI` is enabled
+    //   -- note: only applies when `workbench.experimental.modernUI` is enabled (the default)
     "modernUI.shellBackground": "#141617",
     "modernUI.inactiveShellBackground": "#141617",
     "surface.background": "#1D2021",
@@ -562,9 +616,9 @@
     "modernEditorTab.selectedActionBackground": "#1D2021",
     // ! Title Bar
     //   -- position: top-most bar
-    "titleBar.activeBackground": "#1D2021",
+    "titleBar.activeBackground": "#141617",
     "titleBar.activeForeground": "#DDC7A1",
-    "titleBar.inactiveBackground": "#1D2021",
+    "titleBar.inactiveBackground": "#141617",
     "titleBar.inactiveForeground": "#DDC7A1"
   },
   // ! TEXTMATE TOKENS

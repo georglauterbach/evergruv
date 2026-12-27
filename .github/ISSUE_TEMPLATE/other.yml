@@ -12,7 +12,7 @@ body:
       label: Subject
       options:
         - I would like to contribute to the project
-        - I would like ask a question
+        - I would like to ask a question
         - Something else that requires maintainers' attention
     validations:
       required: true

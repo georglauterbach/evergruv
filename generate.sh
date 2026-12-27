@@ -1,12 +1,19 @@
 #! /usr/bin/env bash
 
+# Generates the VS Code theme of the given variant from its
+# template in `templates/` and the palette in `theme.yaml`.
+
 # cSpell: ignore tmpl
+
+set -eE -u -o pipefail
+shopt -s inherit_errexit
 
 VARIANT=${1:?Theme variant required}
 shift 1
 
 readonly INPUT_DIR=templates
 readonly OUTPUT_DIR=themes
+readonly PALETTE_FILE=theme.yaml
 
 if [[ ! -d ${INPUT_DIR} ]]; then
   echo "Input directory '${INPUT_DIR}' does not exist" >&2
@@ -14,12 +21,11 @@ if [[ ! -d ${INPUT_DIR} ]]; then
 fi
 
 if [[ ! -d ${OUTPUT_DIR} ]]; then
-  echo "Output directory '${INPUT_DIR}' does not exist" >&2
+  echo "Output directory '${OUTPUT_DIR}' does not exist" >&2
   exit 1
 fi
 
 readonly T_0='00000000'
-readonly T_01='04'
 readonly T_02='08'
 readonly T_03='0A'
 readonly T_04='0C'
@@ -33,61 +39,50 @@ readonly T_6='C0'
 readonly T_7='E0'
 
 case "${VARIANT,,}" in
-  ( light | l )
-    # cspell: disable
-    readonly BG_DIM='EBEBE4'
-    readonly BG='F5F5F2'
-    readonly FG='505D65'
-    readonly RED='F85552'
-    readonly ORANGE='F57D26'
-    readonly YELLOW='D69A00'
-    readonly GREEN='8DA101'
-    readonly CYAN='35A77C'
-    readonly BLUE='3A94C5'
-    readonly PURPLE='DF69BA'
-
-    readonly ACCENT=${GREEN}
-    readonly ACTIVE=${ACCENT}${T_1}
-
-    readonly BORDER='A4A9AC'
-    readonly BORDER_DIM='D5D6D6'
-    readonly SHADOW=${FG}1A
-    readonly BORDER_COLORED=${ACCENT}${T_4}
-
-    readonly VARIANT=light
-    # cspell: enable
-    ;;
-
-  ( dark | d )
-    # cspell: disable
-    readonly BG_DIM='141617'
-    readonly BG='1D2021'
-    readonly FG='DDC7A1'
-    readonly RED='EA6962'
-    readonly ORANGE='E78A4E'
-    readonly YELLOW='D8A657'
-    readonly GREEN='A9B665'
-    readonly CYAN='89B482'
-    readonly BLUE='7DAEA3'
-    readonly PURPLE='D3869B'
-
-    readonly ACCENT=${YELLOW}
-    readonly ACTIVE=${ACCENT}${T_05}
-
-    readonly BORDER='4D4A45'
-    readonly BORDER_DIM='2E2D29'
-    readonly SHADOW='141412'
-    readonly BORDER_COLORED=${ACCENT}${T_4}
-
-    readonly VARIANT=dark
-    # cspell: enable
-    ;;
-
+  ( light | l ) readonly VARIANT=light ;;
+  ( dark | d )  readonly VARIANT=dark ;;
   ( * )
-    echo "Variant '${VARIANT}' is not supported (choose 'light' / 'l' or 'dark' / 'd')"
+    echo "Variant '${VARIANT}' is not supported (choose 'light' / 'l' or 'dark' / 'd')" >&2
     exit 1
     ;;
 esac
+
+# Prints the color with the name `$1` of the current variant.
+color() {
+  local value
+  value=$(sed -n "/^  ${VARIANT}:$/,/^  [a-z]*:$/ s/^      ${1}: \([0-9A-F]*\).*/\1/p" "${PALETTE_FILE}")
+
+  if [[ -z ${value} ]]; then
+    echo "Color '${1}' of variant '${VARIANT}' not found in '${PALETTE_FILE}'" >&2
+    return 1
+  fi
+
+  echo "${value}"
+}
+
+BG_DIM=$(color background_dim)
+BG=$(color background)
+FG=$(color foreground)
+RED=$(color red)
+ORANGE=$(color orange)
+YELLOW=$(color yellow)
+GREEN=$(color green)
+CYAN=$(color cyan)
+BLUE=$(color blue)
+PURPLE=$(color purple)
+BORDER=$(color border_active)
+BORDER_DIM=$(color border)
+SHADOW=$(color shadow)
+readonly BG_DIM BG FG RED ORANGE YELLOW GREEN CYAN BLUE PURPLE BORDER BORDER_DIM SHADOW
+
+if [[ ${VARIANT} == light ]]; then
+  readonly ACCENT=${GREEN}
+  readonly ACTIVE=${ACCENT}${T_1}
+else
+  readonly ACCENT=${YELLOW}
+  readonly ACTIVE=${ACCENT}${T_05}
+fi
+readonly BORDER_COLORED=${ACCENT}${T_4}
 
 readonly INPUT_FILE=${INPUT_DIR}/vs_code.${VARIANT}.tmpl.json
 if [[ ! -f ${INPUT_FILE} ]]; then
@@ -106,7 +101,6 @@ echo "  -> output:  ${OUTPUT_FILE}"
 sed \
   --expression "s|{{VARIANT}}|${VARIANT,,}|g"             \
   --expression "s|{{T_0}}|${T_0}|g"                       \
-  --expression "s|{{T_01}}|${T_01}|g"                     \
   --expression "s|{{T_02}}|${T_02}|g"                     \
   --expression "s|{{T_03}}|${T_03}|g"                     \
   --expression "s|{{T_04}}|${T_04}|g"                     \

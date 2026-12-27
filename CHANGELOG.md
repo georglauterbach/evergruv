@@ -2,13 +2,18 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/georglauterbach/evergruv/compare/0.7.0...HEAD)
+## [Unreleased](https://github.com/georglauterbach/evergruv/compare/0.7.1...HEAD)
 
 > [!NOTE]
 >
 > Changes listed in this section have not been published yet!
 
-## [0.7.0](https://github.com/georglauterbach/evergruv/releases/tag/0.7.0)
+## [0.7.1](https://github.com/georglauterbach/evergruv/releases/tag/0.7.1)
+
+- **Fixed**
+  - scaled the icon down to 1024x1024, the maximum size the Visual Studio Marketplace accepts ([`5a6e460`](https://github.com/georglauterbach/evergruv/commit/5a6e460))
+
+## [0.7.0](https://github.com/georglauterbach/evergruv/commit/c3ab3cd1fe1e2a9fb2036023b8f0121e291b8bff)
 
 - **Changed**
   - raised the minimum required VS Code version to `1.140.0` (the version all color keys the theme sets, including those for the Modern UI, were verified against)
@@ -73,23 +78,23 @@ All notable changes to this project will be documented in this file. The format 
 ## [0.5.0](https://github.com/georglauterbach/evergruv/releases/tag/0.5.0)
 
 - **Changed**
-  - integrated another linter for the CI ([`dc66f0d`](https://github.com/georglauterbach/evergruv/commit/dc66f0d))
-  - unify button.secondaryHoverBackground to use BG ([`8a627e3`](https://github.com/georglauterbach/evergruv/commit/8a627e3))
-  - add more ACTIVE colors ([`209a7b1`](https://github.com/georglauterbach/evergruv/commit/209a7b1))
-  - update `widget` colors ([`48079eb`](https://github.com/georglauterbach/evergruv/commit/48079eb))
-  - tone down find match background in light them ([`d28c28d`](https://github.com/georglauterbach/evergruv/commit/d28c28d))
-  - update tree and list colors to make them more coherent ([`c880221`](https://github.com/georglauterbach/evergruv/commit/c880221))
-  - make line numbers more visible ([`4489f29`](https://github.com/georglauterbach/evergruv/commit/4489f29))
-  - update breadcrumb colors ([`8f902ee`](https://github.com/georglauterbach/evergruv/commit/8f902ee))
-  - make colors of `editorGroupHeader` and tabs more consistent ([`52a56a7`](https://github.com/georglauterbach/evergruv/commit/52a56a7))
-  - update terminal colors in light theme ([`0657dbd`](https://github.com/georglauterbach/evergruv/commit/0657dbd))
+  - integrated another linter for the CI ([`eb81c28`](https://github.com/georglauterbach/evergruv/commit/eb81c28))
+  - unify button.secondaryHoverBackground to use BG ([`b351982`](https://github.com/georglauterbach/evergruv/commit/b351982))
+  - add more ACTIVE colors ([`d9c7c6d`](https://github.com/georglauterbach/evergruv/commit/d9c7c6d))
+  - update `widget` colors ([`bc3cb25`](https://github.com/georglauterbach/evergruv/commit/bc3cb25))
+  - tone down find match background in light them ([`9f42989`](https://github.com/georglauterbach/evergruv/commit/9f42989))
+  - update tree and list colors to make them more coherent ([`7f05aff`](https://github.com/georglauterbach/evergruv/commit/7f05aff))
+  - make line numbers more visible ([`b4e090b`](https://github.com/georglauterbach/evergruv/commit/b4e090b))
+  - update breadcrumb colors ([`d32e3ce`](https://github.com/georglauterbach/evergruv/commit/d32e3ce))
+  - make colors of `editorGroupHeader` and tabs more consistent ([`00b842f`](https://github.com/georglauterbach/evergruv/commit/00b842f))
+  - update terminal colors in light theme ([`0eabbfa`](https://github.com/georglauterbach/evergruv/commit/0eabbfa))
   - make links in text blue ([`8b1351e`](https://github.com/georglauterbach/evergruv/commit/8b1351e))
 - **Added**
-  - completed editor gutter and git decoration colors ([`f62dca5`](https://github.com/georglauterbach/evergruv/commit/f62dca5))
-  - add proper `rangeHighlight` colors ([`03fa95c`](https://github.com/georglauterbach/evergruv/commit/03fa95c))
-  - add `sidebar.border` ([`e7fa085`](https://github.com/georglauterbach/evergruv/commit/e7fa085))
-  - add colors for sticky scrolls in the editor ([`0fedae8`](https://github.com/georglauterbach/evergruv/commit/0fedae8))
-  - add indicators of difference between light and dark ([`7987a16`](https://github.com/georglauterbach/evergruv/commit/7987a16))
+  - completed editor gutter and git decoration colors ([`d43c5b6`](https://github.com/georglauterbach/evergruv/commit/d43c5b6))
+  - add proper `rangeHighlight` colors ([`93f3beb`](https://github.com/georglauterbach/evergruv/commit/93f3beb))
+  - add `sidebar.border` ([`457d102`](https://github.com/georglauterbach/evergruv/commit/457d102))
+  - add colors for sticky scrolls in the editor ([`09938b9`](https://github.com/georglauterbach/evergruv/commit/09938b9))
+  - add indicators of difference between light and dark ([`d25b4c4`](https://github.com/georglauterbach/evergruv/commit/d25b4c4))
 
 ## [0.4.0](https://github.com/georglauterbach/evergruv/releases/tag/0.4.0)
 
@@ -125,7 +130,7 @@ All notable changes to this project will be documented in this file. The format 
 - **Fixed**
   - updated version tag in `package.json` ([`b188e43`](https://github.com/georglauterbach/evergruv/commit/b188e43))
 
-## [0.2.4](https://github.com/georglauterbach/evergruv/releases/tag/0.2.4)
+## [0.2.4](https://github.com/georglauterbach/evergruv/commit/3ca2be9d49225a0d083a53c7ba95fc2544dc7864)
 
 - **Fixed**
   - fixed publishing to OpenVSX ([`fce44fb`](https://github.com/georglauterbach/evergruv/commit/fce44fb))
@@ -157,7 +162,7 @@ All notable changes to this project will be documented in this file. The format 
   - [Semantic Highlighting](https://code.visualstudio.com/api/language-extensions/semantic-highlight-guide) ([#1](https://github.com/georglauterbach/evergruv/pull/1))
 - **Changed**
   - [Application of colors](https://code.visualstudio.com/api/language-extensions/semantic-highlight-guide) ([#1](https://github.com/georglauterbach/evergruv/pull/1))
-  - [Color codes uppercase]([#2](https://github.com/georglauterbach/evergruv/pull/2))
+  - Color codes uppercase ([#2](https://github.com/georglauterbach/evergruv/pull/2))
 
 ## [0.1.0](https://github.com/georglauterbach/evergruv/releases/tag/0.1.0)
 

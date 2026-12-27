@@ -1,0 +1,35 @@
+---
+name: Theme
+run-name: Theme
+
+on: # yamllint disable-line rule:truthy
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ '**' ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  theme:
+    name: Theme
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Generate Themes
+        run: |
+          ./generate.sh light
+          ./generate.sh dark
+      - name: Check That the Committed Themes Are Up To Date
+        run: git diff --exit-code -- themes

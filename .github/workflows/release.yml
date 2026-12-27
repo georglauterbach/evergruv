@@ -29,13 +29,15 @@ jobs:
           package-manager-cache: false
 
       - name: Publish to Open VSX Registry
-        uses: HaaLeo/publish-vscode-extension@v2
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # v2.2.0
         id: publishToOpenVSX
         with:
           pat: ${{ secrets.OPEN_VSX_TOKEN }}
+          skipDuplicate: true # allows re-running a partially failed release
 
       - name: Publish to Visual Studio Marketplace
-        uses: HaaLeo/publish-vscode-extension@v2
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # v2.2.0
         with:
           pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
+          skipDuplicate: true
           registryUrl: https://marketplace.visualstudio.com

@@ -73,6 +73,9 @@
   "colors": {
     "foreground": "#{{FG}}{{T_7}}",
     "descriptionForeground": "#{{FG}}{{T_7}}",
+    "disabledForeground": "#{{FG}}{{T_4}}",
+    "errorForeground": "#{{RED}}",
+    "strongForeground": "#{{FG}}",
     "focusBorder": "#{{ACCENT}}",
     // ! Activity Bar
     //   -- note: contains symbols for file explorer, search, etc.
@@ -88,6 +91,10 @@
     "activityBarTop.inactiveForeground": "#{{FG}}{{T_3}}",
     "activityBarBadge.background": "#{{ACCENT}}",
     "activityBarBadge.foreground": "#{{BG_DIM}}",
+    "activityErrorBadge.background": "#{{RED}}",
+    "activityErrorBadge.foreground": "#{{BG_DIM}}",
+    "activityWarningBadge.background": "#{{YELLOW}}",
+    "activityWarningBadge.foreground": "#{{BG_DIM}}",
     // ! Badges
     "badge.background": "#{{ACCENT}}",
     "badge.foreground": "#{{BG_DIM}}",
@@ -116,6 +123,21 @@
     // ! Debugging
     // * -- editor
     "editor.stackFrameHighlightBackground": "#{{ACTIVE}}",
+    "editor.focusedStackFrameHighlightBackground": "#{{GREEN}}{{T_1}}",
+    "editor.inlineValuesBackground": "#{{YELLOW}}{{T_1}}",
+    "editor.inlineValuesForeground": "#{{FG}}{{T_5}}",
+    // * -- tool bar
+    "debugToolBar.background": "#{{BG_DIM}}",
+    "debugToolBar.border": "#{{BORDER_COLORED}}",
+    // * -- exception widget
+    "debugExceptionWidget.background": "#{{BG_DIM}}",
+    "debugExceptionWidget.border": "#{{RED}}",
+    // * -- views
+    "debugView.exceptionLabelBackground": "#{{RED}}",
+    "debugView.exceptionLabelForeground": "#{{BG_DIM}}",
+    "debugView.stateLabelBackground": "#{{FG}}{{T_1}}",
+    "debugView.stateLabelForeground": "#{{FG}}",
+    "debugView.valueChangedHighlight": "#{{BLUE}}",
     // * -- bar icons
     "debugIcon.startForeground": "#{{GREEN}}",
     "debugIcon.continueForeground": "#{{BLUE}}",
@@ -131,6 +153,8 @@
     "debugIcon.breakpointUnverifiedForeground": "#{{RED}}",
     "debugIcon.breakpointDisabledForeground": "#{{FG}}",
     "debugIcon.breakpointForeground": "#{{ACCENT}}",
+    "debugIcon.breakpointCurrentStackframeForeground": "#{{YELLOW}}",
+    "debugIcon.breakpointStackframeForeground": "#{{GREEN}}",
     // * -- console
     "debugConsole.infoForeground": "#{{BLUE}}",
     "debugConsole.warningForeground": "#{{YELLOW}}",
@@ -158,6 +182,8 @@
     "editorIndentGuide.activeBackground1": "#{{FG}}{{T_3}}",
     "editorGhostText.foreground": "#{{FG}}{{T_4}}",
     "editorLightBulb.foreground": "#{{YELLOW}}", // light bulb color
+    "editorLightBulbAutoFix.foreground": "#{{BLUE}}",
+    "editorCodeLens.foreground": "#{{FG}}{{T_4}}",
     "editorLink.activeForeground": "#{{ACCENT}}", // CTRL+mouse -> go to definition / declaration
     // * -- sticky scroll
     "editorStickyScroll.shadow": "#{{SHADOW}}",
@@ -179,8 +205,8 @@
     // * -- -- hover
     "editor.hoverHighlightBackground": "#{{FG}}{{T_1}}",
     // * -- -- search (& replace)
-    "editor.findMatchBackground": "#{{FG}}{{T_1}}", // ~~~
-    "editor.findMatchHighlightBackground": "#{{FG}}{{T_04}}", // ~~~
+    "editor.findMatchBackground": "#{{FG}}{{T_2}}", // ~~~
+    "editor.findMatchHighlightBackground": "#{{FG}}{{T_1}}", // ~~~
     "editor.rangeHighlightBackground": "#{{ACTIVE}}",
     "editor.findRangeHighlightBackground": "#{{ACTIVE}}",
     // * -- -- brackets
@@ -310,6 +336,23 @@
     "diffEditor.insertedLineBackground": "#{{GREEN}}{{T_1}}",
     "diffEditor.removedTextBackground": "#{{RED}}{{T_1}}",
     "diffEditor.removedLineBackground": "#{{RED}}{{T_1}}",
+    // * -- merge conflicts
+    //   -- note: content backgrounds & overview ruler colors are derived from the header colors
+    "merge.currentHeaderBackground": "#{{GREEN}}{{T_3}}",
+    "merge.incomingHeaderBackground": "#{{BLUE}}{{T_3}}",
+    "merge.commonHeaderBackground": "#{{FG}}{{T_2}}",
+    // * -- merge editor
+    "mergeEditor.change.background": "#{{GREEN}}{{T_1}}",
+    "mergeEditor.change.word.background": "#{{GREEN}}{{T_1}}",
+    "mergeEditor.changeBase.background": "#{{RED}}{{T_1}}",
+    "mergeEditor.changeBase.word.background": "#{{RED}}{{T_1}}",
+    "mergeEditor.conflictingLines.background": "#{{YELLOW}}{{T_1}}",
+    "mergeEditor.conflict.unhandledFocused.border": "#{{YELLOW}}",
+    "mergeEditor.conflict.unhandledUnfocused.border": "#{{YELLOW}}{{T_4}}",
+    "mergeEditor.conflict.unhandled.minimapOverViewRuler": "#{{YELLOW}}",
+    "mergeEditor.conflict.handledFocused.border": "#{{FG}}{{T_6}}",
+    "mergeEditor.conflict.handledUnfocused.border": "#{{FG}}{{T_2}}",
+    "mergeEditor.conflict.handled.minimapOverViewRuler": "#{{FG}}{{T_5}}",
     // * -- resource decorations
     "gitDecoration.ignoredResourceForeground": "#{{FG}}{{T_6}}", // ~~~
     "gitDecoration.untrackedResourceForeground": "#{{GREEN}}",
@@ -323,6 +366,7 @@
     "gitDecoration.submoduleResourceForeground": "#{{FG}}",
     // ! Icons
     "icon.foreground": "#{{FG}}{{T_7}}",
+    "toolbar.hoverBackground": "#{{FG}}{{T_1}}",
     // ! Input
     "input.background": "#{{T_0}}",
     "input.foreground": "#{{FG}}",
@@ -332,15 +376,15 @@
     "inputOption.activeBorder": "#{{T_0}}",
     "inputOption.activeForeground": "#{{BG_DIM}}",
     "inputOption.hoverBackground": "#{{ACCENT}}{{T_2}}",
-    "inputValidation.infoBackground": "#{{T_0}}",
+    "inputValidation.infoBackground": "#{{BG_DIM}}",
     "inputValidation.infoForeground": "#{{BLUE}}",
-    "inputValidation.infoBorder": "#{{T_0}}",
-    "inputValidation.warningBackground": "#{{T_0}}",
+    "inputValidation.infoBorder": "#{{BLUE}}",
+    "inputValidation.warningBackground": "#{{BG_DIM}}",
     "inputValidation.warningForeground": "#{{YELLOW}}",
-    "inputValidation.warningBorder": "#{{T_0}}",
-    "inputValidation.errorBackground": "#{{T_0}}",
+    "inputValidation.warningBorder": "#{{YELLOW}}",
+    "inputValidation.errorBackground": "#{{BG_DIM}}",
     "inputValidation.errorForeground": "#{{RED}}",
-    "inputValidation.errorBorder": "#{{T_0}}",
+    "inputValidation.errorBorder": "#{{RED}}",
     // ! Links
     "textLink.foreground": "#{{BLUE}}",
     "textLink.activeForeground": "#{{BLUE}}",
@@ -359,7 +403,7 @@
     // focus on the list::selection (not the active editor item)
     "list.focusBackground": "#{{BG}}",
     "list.focusForeground": "#{{FG}}",
-    "list.focusOutline": "#{{T_0}}",
+    "list.focusOutline": "#{{BORDER_COLORED}}",
     // focus on the list::active item in the editor
     "list.activeSelectionBackground": "#{{BG}}",
     "list.activeSelectionForeground": "#{{FG}}",
@@ -393,7 +437,7 @@
     "progressBar.background": "#{{ACCENT}}",
     // ! Sash
     //   -- note: divider bar to resize adjacent UI elements
-    "sash.hoverBorder": "#{{FG}}{{T_02}}",
+    "sash.hoverBorder": "#{{BORDER_COLORED}}",
     // ! Selections (Outside of the Editor)
     "selection.background": "#{{FG}}{{T_2}}",
     // ! Settings
@@ -403,6 +447,8 @@
     "settings.numberInputBackground": "#{{BG_DIM}}",
     "settings.numberInputBorder": "#{{BORDER}}",
     "settings.modifiedItemIndicator": "#{{BLUE}}",
+    "settings.headerForeground": "#{{FG}}",
+    "settings.textInputBackground": "#{{BG_DIM}}",
     "settings.textInputForeground": "#{{GREEN}}",
     "settings.textInputBorder": "#{{BORDER}}",
     "settings.rowHoverBackground": "#{{FG}}{{T_02}}",
@@ -445,6 +491,12 @@
     "statusBarItem.warningForeground": "#{{BG_DIM}}",
     "statusBarItem.warningHoverBackground": "#{{YELLOW}}",
     "statusBarItem.warningHoverForeground": "#{{BG_DIM}}",
+    "statusBarItem.offlineBackground": "#{{RED}}",
+    "statusBarItem.offlineForeground": "#{{BG_DIM}}",
+    "statusBarItem.prominentBackground": "#{{FG}}{{T_1}}",
+    "statusBarItem.prominentForeground": "#{{FG}}",
+    "statusBarItem.prominentHoverBackground": "#{{FG}}{{T_2}}",
+    "statusBarItem.prominentHoverForeground": "#{{FG}}",
     "statusBar.debuggingBackground": "#{{BG_DIM}}",
     "statusBar.noFolderBackground": "#{{BG_DIM}}",
     // ! Symbols
@@ -458,10 +510,12 @@
     "symbolIcon.typeParameterForeground": "#{{ORANGE}}",
     "symbolIcon.variableForeground": "#{{FG}}",
     "symbolIcon.propertyForeground": "#{{FG}}",
+    "symbolIcon.fieldForeground": "#{{FG}}",
     "symbolIcon.enumeratorMemberForeground": "#{{FG}}",
     "symbolIcon.eventForeground": "#{{CYAN}}",
     "symbolIcon.functionForeground": "#{{GREEN}}",
     "symbolIcon.methodForeground": "#{{GREEN}}",
+    "symbolIcon.constructorForeground": "#{{GREEN}}",
     "symbolIcon.stringForeground": "#{{YELLOW}}",
     "symbolIcon.keywordForeground": "#{{RED}}",
     "symbolIcon.numberForeground": "#{{FG}}",
@@ -530,7 +584,7 @@
     "chat.slashCommandBackground": "#{{ACTIVE}}",
     "chat.requestBorder": "#{{BORDER_DIM}}",
     // ! Modern UI
-    //   -- note: only applies when `workbench.experimental.modernUI` is enabled
+    //   -- note: only applies when `workbench.experimental.modernUI` is enabled (the default)
     "modernUI.shellBackground": "#{{BG_DIM}}",
     "modernUI.inactiveShellBackground": "#{{BG_DIM}}",
     "surface.background": "#{{BG}}",
@@ -562,9 +616,9 @@
     "modernEditorTab.selectedActionBackground": "#{{BG}}",
     // ! Title Bar
     //   -- position: top-most bar
-    "titleBar.activeBackground": "#{{BG}}",
+    "titleBar.activeBackground": "#{{BG_DIM}}",
     "titleBar.activeForeground": "#{{FG}}",
-    "titleBar.inactiveBackground": "#{{BG}}",
+    "titleBar.inactiveBackground": "#{{BG_DIM}}",
     "titleBar.inactiveForeground": "#{{FG}}"
   },
   // ! TEXTMATE TOKENS

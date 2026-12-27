@@ -8,6 +8,16 @@ All notable changes to this project will be documented in this file. The format 
 >
 > Changes listed in this section have not been published yet!
 
+- **Changed**
+  - the title bar uses the dim background and blends into the surrounding Modern UI frame
+  - text inputs in the settings editor use the same background as number inputs and dropdowns
+- **Fixed**
+  - input validation messages (e.g., when creating a file that already exists) have an opaque background and a visible border
+  - search matches (light), the focused list item, and the hovered resize handle are visible
+  - prominent status bar items (e.g., "Tab Moves Focus") are legible in the light variant
+- **Added**
+  - colors for errors, disabled & strong text, merge conflicts, the merge editor, debugging, activity bar error & warning badges, code lenses, the auto fix light bulb, hovered tool bar items, offline & prominent status bar items, and constructor & field symbols
+
 ## [0.7.1](https://github.com/georglauterbach/evergruv/releases/tag/0.7.1)
 
 - **Fixed**
